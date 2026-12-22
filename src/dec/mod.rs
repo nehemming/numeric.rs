@@ -408,7 +408,7 @@ pub(crate) const fn reciprocal_pair(d1: u64, d0: u64) -> u64 {
 /// Divides the three words `rem:next` by the two-word divisor `d`, whose
 /// top bit is set, for `rem` below `d`. `v` is its `reciprocal_pair`. The
 /// result is the quotient word and the two-word remainder (Möller and
-/// Granlund's algorithm 4).
+/// Granlund's algorithm 5).
 #[inline(always)]
 pub(crate) const fn div_3_by_2(rem: u128, next: u64, d: u128, v: u64) -> (u64, u128) {
     let (u2, u1) = ((rem >> 64) as u64, rem as u64);

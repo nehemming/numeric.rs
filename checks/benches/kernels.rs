@@ -236,7 +236,7 @@ fn reciprocal(d: u64) -> Reciprocal {
 
 /// The same reciprocal with no division: an estimate from a table, three
 /// steps that each double the digits that are right, and an adjustment
-/// (Möller and Granlund's algorithm 3). `d` must have its top bit set.
+/// (Möller and Granlund's algorithm 2). `d` must have its top bit set.
 fn reciprocal_by_table(d: u64) -> u64 {
     const TABLE: [u16; 256] = {
         let mut t = [0u16; 256];

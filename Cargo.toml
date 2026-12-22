@@ -13,7 +13,12 @@ documentation = "https://docs.rs/numeric-rs"
 readme = "README.md"
 keywords = ["decimal", "fixed-point", "money", "u256", "finance"]
 categories = ["mathematics", "finance", "data-structures"]
-exclude = ["tests/golden/gen", "checks", ".github"]
+# The registry package holds the library, its documentation and its
+# benchmarks. The tests and their records of 17 MB stay in the repository,
+# and so does Google's decimal.proto, which is under the Apache License and
+# which the crate does not need to build. Every file in the package is
+# therefore under the licence named above.
+exclude = ["tests", "checks", "proto/google", ".github", "codecov.yml"]
 
 [lib]
 name = "numeric"

@@ -592,4 +592,40 @@ When the Go module's schema or behaviour changes, copy [`numeric.proto`](proto/n
 
 [MIT](LICENSE), as the Go module.
 
-One file is not the crate's own. [`proto/google/type/decimal.proto`](proto/google/type/decimal.proto) is Google's, copied unchanged from [googleapis](https://github.com/googleapis/googleapis/blob/master/google/type/decimal.proto) under the Apache License 2.0. Its licence is in [`proto/google/LICENSE`](proto/google/LICENSE).
+## Third-party material
+
+Everything in the package published on crates.io is the project's own work under the MIT licence. The project also draws on the following, each credited here.
+
+### A file from Google
+
+[`proto/google/type/decimal.proto`](proto/google/type/decimal.proto) is Copyright Google LLC. It is copied unchanged from [googleapis](https://github.com/googleapis/googleapis/blob/master/google/type/decimal.proto) under the Apache License, Version 2.0, and its licence is beside it in [`proto/google/LICENSE`](proto/google/LICENSE). The file is in the repository so that the [`checks` crate](checks/README.md) can test the crate's own `Decimal` message against it. It is not part of the package on crates.io.
+
+### Dependencies
+
+No dependency's code is copied into this repository. Cargo fetches each one under the licence its authors chose, shown here as each crate declares it at the version in the lock files.
+
+| Needed for | Crate | Licence |
+|---|---|---|
+| The default build | none | |
+| The `serde` feature | `serde`, `serde_core` | MIT OR Apache-2.0 |
+| The `proto` feature | `prost` | Apache-2.0 |
+| The `proto` feature | `bytes` | MIT |
+| Running the tests | `num-bigint`, `num-traits`, `serde_json`, `serde_test` | MIT OR Apache-2.0 |
+| The `checks` crate | `ruint` | MIT |
+| The `checks` crate | `ethnum` | MIT OR Apache-2.0 |
+| The `checks` crate | `prost-build` | Apache-2.0 |
+
+The crates used for tests and by the `checks` crate bring further crates of their own. [`Cargo.lock`](Cargo.lock) and [`checks/Cargo.lock`](checks/Cargo.lock) name every one, and `cargo metadata` shows the licence of each.
+
+A program built with the `serde` or `proto` feature includes those crates, and their licences then apply to that program alongside this one.
+
+### Published algorithms
+
+The division code is written from two published descriptions.
+
+- D. E. Knuth, *The Art of Computer Programming, Volume 2: Seminumerical Algorithms*, 3rd edition, Addison-Wesley, section 4.3.1, Algorithm D.
+- N. Möller and T. Granlund, "Improved Division by Invariant Integers", *IEEE Transactions on Computers*, vol. 60, no. 2, pp. 165-175, 2011, [doi:10.1109/TC.2010.143](https://doi.org/10.1109/TC.2010.143).
+
+### Names
+
+Google, Apple, Go, Rust and the other product and company names in this documentation belong to their owners and are used only to identify them. This project is independent and is not endorsed by any of them.
