@@ -621,10 +621,11 @@ A program built with the `serde` or `proto` feature includes those crates, and t
 
 ### Published algorithms
 
-The division code is written from two published descriptions.
+The division code is written from three published descriptions.
 
 - D. E. Knuth, *The Art of Computer Programming, Volume 2: Seminumerical Algorithms*, 3rd edition, Addison-Wesley, section 4.3.1, Algorithm D.
 - N. Möller and T. Granlund, "Improved Division by Invariant Integers", *IEEE Transactions on Computers*, vol. 60, no. 2, pp. 165-175, 2011, [doi:10.1109/TC.2010.143](https://doi.org/10.1109/TC.2010.143).
+- P. Barrett, "Implementing the Rivest Shamir and Adleman Public Key Encryption Algorithm on a Standard Digital Signal Processor", *Advances in Cryptology: CRYPTO '86*, Lecture Notes in Computer Science, Springer, pp. 311-323, [doi:10.1007/3-540-47721-7_24](https://doi.org/10.1007/3-540-47721-7_24). Division by 10<sup>18</sup> uses its reduction.
 
 ### Names
 
