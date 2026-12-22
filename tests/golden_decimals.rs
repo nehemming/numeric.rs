@@ -240,14 +240,13 @@ macro_rules! decimal_golden {
                     let (places, want) = r.get("fixed").split_once(',').unwrap();
                     let places: usize = places.parse().unwrap();
                     if x.is_nan() || x.has_overflow() {
-                        // Written as the canonical text. Go's StringFixed
-                        // writes an overflow of the 16-byte type with the
-                        // 36 places of the wider type it formats through.
+                        // Written as the canonical text whatever the
+                        // places asked for, as Go's StringFixed writes it.
                         for got in [format!("{x:.0}"), format!("{x:.2}"), format!("{x:.places$}")] {
                             assert_eq!(got, text, "{FILE}:{} fixed", r.line);
                         }
-                        if PLACES == 36 {
-                            assert_eq!(text, r.get("fixed0"), "{FILE}:{} fixed0", r.line);
+                        for go in [r.get("fixed0"), r.get("fixed2"), want] {
+                            assert_eq!(go, text, "{FILE}:{} fixed as Go writes it", r.line);
                         }
                     } else {
                         assert_eq!(format!("{x:.0}"), r.get("fixed0"), "{FILE}:{} fixed0", r.line);

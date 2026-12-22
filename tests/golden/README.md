@@ -15,7 +15,7 @@ The files here are written by the Go module `github.com/nehemming/numeric` and r
 | `n512.tsv` | `n512::Numeric` | `n512.Numeric` and `nproto.N512` | `tests/golden_decimals.rs` |
 | `google_decimal.tsv` | every type | the `NewDecimal` and `FromDecimal` functions of `nproto` | `tests/golden_google.rs` |
 
-The second line of each file names the commit of the Go module it came from. The current files are from `da46e9e`.
+The second line of each file names the commit of the Go module it came from. The current files are from `3305b1b`.
 
 ## Format
 
@@ -93,6 +93,5 @@ For the decimals the differences are these.
 
 - **`null`.** As for the integers.
 - **Bare numbers.** Go reads the text of a bare number, of any length, and also accepts forms that are not JSON, such as `+7`, `.5` and `NaN`. `serde_json` refuses what is not JSON and hands over the rest as a 64-bit integer or a float. A decimal reads a float only if its shortest decimal has at most 15 significant digits, and refuses any other. The tests require every bare number of at most 15 digits to read as Go reads it, with one allowance: without its `float_roundtrip` feature `serde_json` can give a float one step away from the nearest for a number with a long exponent, such as `9.1e-35`, and that float is then refused. The tests find those by reading the number with the standard library as well.
-- **`StringFixed` on an overflow of the 16-byte type.** Go writes it with the 36 decimal places of the wider type it formats through. Rust writes the canonical text, with the type's own 18, as Go's documentation describes.
 - **Places beyond those the type holds.** `StringFixed` holds its argument to the places of the type. A precision in a Rust format string is honoured in full, the extra places being zeros.
 - **A float half way between two decimals.** `FromFloat64` takes the shortest decimal that reads back as the float. Where two of that length are equally near, Go takes the one whose last digit is even and Rust's formatter the upper. The crate follows Go: 1125899906842624.25 reads as 1125899906842624.2. The vectors hold such floats.

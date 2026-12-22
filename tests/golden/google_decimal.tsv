@@ -1,5 +1,5 @@
 # Golden vectors for google.type.Decimal, written by tests/golden/gen. Do not edit.
-# Source: github.com/nehemming/numeric at da46e9e
+# Source: github.com/nehemming/numeric at 3305b1b
 # Text is in hexadecimal, as it may hold any bytes.
 write	type=n128	in=200000	wire=0a06323030303030	out=0000000000030d400000000000000000
 write	type=n128	in=~~-54.58	err=not_exact

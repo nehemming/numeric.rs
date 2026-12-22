@@ -14,9 +14,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp "$here/go.mod" "$tmp/go.mod"
 cp "$here/go.sum" "$tmp/go.sum"
-go mod edit -modfile="$tmp/go.mod" \
+go mod edit \
 	-replace="github.com/nehemming/numeric=$src" \
-	-replace="github.com/nehemming/numeric/encoding/nproto=$src/encoding/nproto"
+	-replace="github.com/nehemming/numeric/encoding/nproto=$src/encoding/nproto" \
+	"$tmp/go.mod"
 
 cd "$here"
 go run -modfile="$tmp/go.mod" . -commit "$commit" -out "$here/.."
