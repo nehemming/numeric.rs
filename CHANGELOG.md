@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.0
 
 The first version of the crate: the Go module [`github.com/nehemming/numeric`](https://github.com/nehemming/numeric) in Rust, with the same types, text and bytes.
 

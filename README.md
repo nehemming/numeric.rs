@@ -1,6 +1,9 @@
 # numeric
 
 [![Build](https://github.com/nehemming/numeric.rs/actions/workflows/ci.yml/badge.svg)](https://github.com/nehemming/numeric.rs/actions/workflows/ci.yml)
+[![Crates.io](https://img.shields.io/crates/v/numeric-rs)](https://crates.io/crates/numeric-rs)
+[![Docs](https://docs.rs/numeric-rs/badge.svg)](https://docs.rs/numeric-rs)
+[![codecov](https://codecov.io/gh/nehemming/numeric.rs/branch/main/graph/badge.svg)](https://codecov.io/gh/nehemming/numeric.rs)
 [![License](https://img.shields.io/github/license/nehemming/numeric.rs)](https://github.com/nehemming/numeric.rs/blob/main/LICENSE)
 
 Numeric brings **fixed-point decimals and checked integers** to Rust. Use it to calculate fees, total a ledger or price an order book when you know the range and precision your calculations need.
@@ -27,7 +30,7 @@ Add the crate with Rust 1.87 or later. The package is `numeric-rs` and the libra
 
 ```toml
 [dependencies]
-numeric-rs = { git = "https://github.com/nehemming/numeric.rs" }
+numeric-rs = "0.1"
 ```
 
 For three items at 19.99 each, calculate 7.25% tax on the subtotal. Round the tax once to the nearest cent using half-even rounding.

@@ -4,7 +4,7 @@ Use the `proto` module to send [N128, N192, N256, N384, N512 and the four intege
 
 ```toml
 [dependencies]
-numeric-rs = { git = "https://github.com/nehemming/numeric.rs", features = ["proto"] }
+numeric-rs = { version = "0.1", features = ["proto"] }
 prost = "0.14"
 ```
 
