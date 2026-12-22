@@ -1,0 +1,43 @@
+# What the coverage figure is of: the library. CI measures it with both of
+# the crate's features on; see .github/workflows/ci.yml.
+#
+# Left out, because a test of them would say nothing about the library:
+#
+#   - benches, the benchmarks and their harness.
+#   - checks, a crate of comparisons with other code, which holds no code
+#     that the library uses.
+#   - tests, the tests themselves.
+ignore:
+  - "benches"
+  - "checks"
+  - "tests"
+
+# The same figure, by part of the library.
+component_management:
+  individual_components:
+    - component_id: decimals
+      name: decimal types
+      paths:
+        - "src/n128.rs"
+        - "src/n192.rs"
+        - "src/n256.rs"
+        - "src/n384.rs"
+        - "src/n512.rs"
+        - "src/dec/**"
+        - "src/round.rs"
+    - component_id: integers
+      name: integer types
+      paths:
+        - "src/i128.rs"
+        - "src/u128.rs"
+        - "src/i256.rs"
+        - "src/u256.rs"
+        - "src/wide.rs"
+    - component_id: exchange
+      name: text, serde and protocol buffers
+      paths:
+        - "src/text.rs"
+        - "src/convert.rs"
+        - "src/serde_impl.rs"
+        - "src/proto.rs"
+        - "src/proto/**"

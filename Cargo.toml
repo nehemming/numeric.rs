@@ -1,0 +1,56 @@
+# The package is numeric-rs, since the registry already has an unrelated
+# crate called numeric. The library it builds is numeric, so code that uses
+# it writes `use numeric::...`.
+[package]
+name = "numeric-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+description = "Fixed-point decimals and checked wide integers with no dependencies, wire compatible with the Go module github.com/nehemming/numeric"
+license = "MIT"
+repository = "https://github.com/nehemming/numeric.rs"
+documentation = "https://docs.rs/numeric-rs"
+readme = "README.md"
+keywords = ["decimal", "fixed-point", "money", "u256", "finance"]
+categories = ["mathematics", "finance", "data-structures"]
+exclude = ["tests/golden/gen", "checks", ".github"]
+
+[lib]
+name = "numeric"
+
+[features]
+default = []
+# Serialize and Deserialize for every type: a decimal string in readable
+# formats such as JSON, the fixed-size binary form in the others.
+serde = ["dep:serde"]
+# The protocol buffer messages shared with the Go module, and conversions to
+# and from them. The messages are written out by hand, so this needs no
+# code generator, no protoc and no derive macros.
+proto = ["dep:prost"]
+
+[dependencies]
+prost = { version = "0.14", optional = true, default-features = false, features = ["std"] }
+serde = { version = "1", optional = true, default-features = false }
+
+[dev-dependencies]
+prost = { version = "0.14", default-features = false, features = ["std"] }
+num-bigint = "0.5"
+num-traits = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_test = "1"
+
+[[bench]]
+name = "integers"
+harness = false
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[bench]]
+name = "decimals"
+harness = false
+
+[[bench]]
+name = "workloads"
+harness = false

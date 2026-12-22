@@ -1,0 +1,25 @@
+# Checks of the numeric crate against other code: benchmarks beside the
+# kernels it could have been built on and two published 256-bit integers,
+# and a test of its hand-written protocol buffer messages against ones
+# generated from the schemas. It is no part of the crate and holds no code
+# the crate uses, so what it depends on stays out of the crate's lock file.
+[package]
+name = "numeric-checks"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+numeric-rs = { path = "..", features = ["proto"] }
+prost = "0.14"
+ruint = { version = "1", default-features = false }
+ethnum = "1"
+
+[build-dependencies]
+prost-build = "0.14"
+
+[[bench]]
+name = "kernels"
+harness = false
+
+[workspace]

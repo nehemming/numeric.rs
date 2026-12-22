@@ -1,0 +1,149 @@
+// The benchmarks of benches/decimals.rs, for the Go module. run.sh writes
+// one copy of this file for each decimal package.
+package PKG_test
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/nehemming/numeric/PKG"
+)
+
+func full(whole, places int) (string, string) {
+	const digits = "1234567890987654321"
+	take := func(n, skip int) string {
+		var b strings.Builder
+		for i := range n {
+			b.WriteByte(digits[(skip+i)%len(digits)])
+		}
+		return b.String()
+	}
+	return take(whole/2, 0) + "." + take(places, 3), take(whole/2-1, 7) + "." + take(places, 11)
+}
+
+var (
+	a, _     = PKG.FromString("19456.123456")
+	b, _     = PKG.FromString("3.75")
+	fa, fb   = full(WHOLE, PLACES)
+	x, _     = PKG.FromString(fa)
+	y, _     = PKG.FromString(fb)
+	sink     PKG.Numeric
+	sink2    PKG.Numeric
+	sinkText []byte
+	sinkInt  int
+)
+
+func BenchmarkAdd(t *testing.B) {
+	for t.Loop() {
+		sink = a.Add(b)
+	}
+}
+
+func BenchmarkSub(t *testing.B) {
+	for t.Loop() {
+		sink = a.Sub(b)
+	}
+}
+
+func BenchmarkMul(t *testing.B) {
+	for t.Loop() {
+		sink = a.Mul(b)
+	}
+}
+
+func BenchmarkDiv(t *testing.B) {
+	for t.Loop() {
+		sink = a.Div(b)
+	}
+}
+
+func BenchmarkCmp(t *testing.B) {
+	for t.Loop() {
+		sinkInt += a.Cmp(b)
+	}
+}
+
+func BenchmarkRound(t *testing.B) {
+	for t.Loop() {
+		sink = a.Round(2, PKG.RoundHalfEven)
+	}
+}
+
+func BenchmarkFromString(t *testing.B) {
+	for t.Loop() {
+		sink, _ = PKG.FromString("19456.123456")
+	}
+}
+
+func BenchmarkAppendText(t *testing.B) {
+	buf := make([]byte, 0, 256)
+	for t.Loop() {
+		sinkText, _ = a.AppendText(buf[:0])
+	}
+}
+
+func BenchmarkSum(t *testing.B) {
+	vals := []PKG.Numeric{a, b, a, b, a, b, a, b}
+	for t.Loop() {
+		sink = PKG.Sum(vals...)
+	}
+}
+
+func BenchmarkFullAdd(t *testing.B) {
+	for t.Loop() {
+		sink = x.Add(y)
+	}
+}
+
+func BenchmarkFullMul(t *testing.B) {
+	if !x.IsExact() || !y.IsExact() || x.Mul(y).HasOverflow() {
+		t.Fatal("operands")
+	}
+	for t.Loop() {
+		sink = x.Mul(y)
+	}
+}
+
+func BenchmarkFullDiv(t *testing.B) {
+	for t.Loop() {
+		sink = x.Div(y)
+	}
+}
+
+func BenchmarkFullDivRem(t *testing.B) {
+	for t.Loop() {
+		sink, sink2 = x.DivRem(y)
+	}
+}
+
+func BenchmarkFullRound(t *testing.B) {
+	for t.Loop() {
+		sink = x.Round(7, PKG.RoundHalfEven)
+	}
+}
+
+func BenchmarkFullFromString(t *testing.B) {
+	for t.Loop() {
+		sink, _ = PKG.FromString(fa)
+	}
+}
+
+func BenchmarkFullAppendText(t *testing.B) {
+	buf := make([]byte, 0, 256)
+	for t.Loop() {
+		sinkText, _ = x.AppendText(buf[:0])
+	}
+}
+
+func BenchmarkPow10(t *testing.B) {
+	for t.Loop() {
+		sink = b.Pow(10)
+	}
+}
+
+func BenchmarkBinary(t *testing.B) {
+	buf := make([]byte, 0, 64)
+	for t.Loop() {
+		sinkText, _ = x.AppendBinary(buf[:0])
+	}
+}

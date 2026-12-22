@@ -1,0 +1,65 @@
+// Benchmarks of the Go module's u256 on operands that fill the type, to set
+// beside the int256 groups of benches/kernels.rs. The module's own
+// benchmarks use operands of 30 digits, which benches/integers.rs matches.
+package int256
+
+import (
+	"testing"
+
+	"github.com/nehemming/numeric/u256"
+)
+
+var (
+	full  = u256.FromWords([4]uint64{0x8f3a11c295d740be, 0x0123456789abcdef, 0xfedcba9876543210, 0x0f1e2d3c4b5a6978})
+	d1    = u256.FromWords([4]uint64{0, 0, 0, 0x9e3779b97f4a7c15})
+	d2    = u256.FromWords([4]uint64{0, 0, 0x123456789abcdef0, 0x9e3779b97f4a7c15})
+	d3    = u256.FromWords([4]uint64{0, 0x0badcafe, 0x123456789abcdef0, 0x9e3779b97f4a7c15})
+	d4    = u256.FromWords([4]uint64{0x00000000deadbeef, 7, 0x123456789abcdef0, 0x9e3779b97f4a7c15})
+	halfA = u256.FromWords([4]uint64{0, 0, 0xfedcba9876543210, 0x0f1e2d3c4b5a6978})
+	halfB = u256.FromWords([4]uint64{0, 0, 0x8f3a11c295d740be, 0x0123456789abcdef})
+	q, r  u256.UInt
+	ok    bool
+	buf   = make([]byte, 0, 128)
+	txt   = full.String()
+)
+
+func BenchmarkMul128x128(b *testing.B) {
+	for b.Loop() {
+		q, ok = halfA.Mul(halfB)
+	}
+}
+func BenchmarkMul256x256(b *testing.B) {
+	for b.Loop() {
+		q, ok = full.Mul(full)
+	}
+}
+func BenchmarkDivRem1(b *testing.B) {
+	for b.Loop() {
+		q, r, ok = full.DivRem(d1)
+	}
+}
+func BenchmarkDivRem2(b *testing.B) {
+	for b.Loop() {
+		q, r, ok = full.DivRem(d2)
+	}
+}
+func BenchmarkDivRem3(b *testing.B) {
+	for b.Loop() {
+		q, r, ok = full.DivRem(d3)
+	}
+}
+func BenchmarkDivRem4(b *testing.B) {
+	for b.Loop() {
+		q, r, ok = full.DivRem(d4)
+	}
+}
+func BenchmarkFormat(b *testing.B) {
+	for b.Loop() {
+		buf, _ = full.AppendText(buf[:0])
+	}
+}
+func BenchmarkParse(b *testing.B) {
+	for b.Loop() {
+		q, _ = u256.FromString(txt)
+	}
+}
