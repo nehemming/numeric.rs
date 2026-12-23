@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- CI no longer runs on macOS. GitHub's hosted macOS machines were too often unavailable, which failed runs whose tests had not run. A Linux arm64 runner takes its place, so the tests still run on amd64 and arm64.
+
 ## v0.1.0
 
 The first version of the crate: the Go module [`github.com/nehemming/numeric`](https://github.com/nehemming/numeric) in Rust, with the same types, text and bytes.

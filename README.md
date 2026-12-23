@@ -540,7 +540,7 @@ The argument above establishes properties of the fixed-point model. The tests ch
 - The [allocation tests](tests/alloc.rs) count allocations across the public API. The [layout tests](tests/layout.rs) check the binary form byte by byte.
 - Every example in this README and in the type guides is compiled and run as a test.
 - The [`checks` crate](checks/README.md) tests the hand-written protocol buffer messages against ones generated from the schemas.
-- CI runs the tests on Linux, macOS and Windows, on a 32-bit and a big-endian processor, and on the oldest Rust the crate supports.
+- CI runs the tests on Linux, on amd64 and arm64, and on Windows, on a 32-bit and a big-endian processor, and on the oldest Rust the crate supports.
 
 ```sh
 cargo test
