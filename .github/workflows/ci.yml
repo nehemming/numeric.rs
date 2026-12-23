@@ -15,10 +15,11 @@ permissions:
   contents: read
 
 # A new push to a pull request stops the run of the push before it, so
-# that machines are not spent on code that has already been replaced. Runs
-# on main and on tags are always finished.
+# that machines are not spent on code that has already been replaced. A run
+# on main or on a tag is in a group of its own, so it neither waits for
+# another nor is stopped by one.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
