@@ -1,9 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- CI no longer runs on macOS. GitHub's hosted macOS machines were too often unavailable, which failed runs whose tests had not run. A Linux arm64 runner takes its place, so the tests still run on amd64 and arm64.
-
 ## v0.1.0
 
 The first version of the crate: the Go module [`github.com/nehemming/numeric`](https://github.com/nehemming/numeric) in Rust, with the same types, text and bytes.
@@ -51,6 +47,11 @@ The package is `numeric-rs`. The library it provides is `numeric`, so code write
 - None by default. `serde` brings `serde`. `proto` brings `prost` and `bytes`.
 - The protocol buffer messages are written out by hand, so the `proto` feature needs no `protoc`, no code generator and no derive macros.
 - No unsafe code.
+
+### Testing
+
+- CI runs the tests on Linux, on amd64 and arm64, and on Windows, on a 32-bit and a big-endian processor, and on the oldest Rust the crate supports.
+- CI does not run on macOS. GitHub's hosted macOS machines were too often unavailable, which failed runs whose tests had not run. The Linux arm64 runner covers that processor.
 
 ### Differences from the Go module
 
